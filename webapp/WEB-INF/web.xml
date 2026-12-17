@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+
+
+
+
+
+
+
+            <!-- Le fichier web.xml qui sert de mapping pour les servlets java  -->
+
+
+
+
+
+<web-app
+    xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                        https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+    version="6.1">
+
+
+
+    <servlet>
+        <servlet-name>PatientServlet</servlet-name>
+        <servlet-class>PatientServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>PatientServlet</servlet-name>
+        <url-pattern>/patient</url-pattern>
+    </servlet-mapping>
+
+
+    <servlet>
+        <servlet-name>MedecinServlet</servlet-name>
+        <servlet-class>MedecinServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>MedecinServlet</servlet-name>
+        <url-pattern>/medecin</url-pattern>
+    </servlet-mapping>
+
+
+
+    <servlet>
+        <servlet-name>ConsultationServlet</servlet-name>
+        <servlet-class>ConsultationServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ConsultationServlet</servlet-name>
+        <url-pattern>/consultation</url-pattern>
+    </servlet-mapping>
+
+
+
+
+
+
+
+
+
+
+</web-app> 

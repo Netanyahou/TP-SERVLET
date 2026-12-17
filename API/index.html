@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche d'un patient | MEDICAL</title>
+</head>
+
+<body>
+    <header>
+        <h1>Gestion des patients</h1>
+        <p>Recherche d'un patient à partir de son identifiant.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Rechercher un patient</h2>
+
+            <label for="idPatient">Identifiant du patient :</label>
+            <input type="number" id="idPatient" min="1" step="1" required>
+
+            <button type="button" id="btnRechercher">Rechercher</button>
+
+            <p id="message" role="status" ></p>
+        </section>
+
+        <section id="resultat" hidden>
+            <h2>Informations du patient</h2>
+
+            <table border="1">
+                <caption>Fiche du patient</caption>
+                <tbody>
+                    <tr><th>ID</th><td id="id"></td></tr>
+                    <tr><th>Nom</th><td id="nom"></td></tr>
+                    <tr><th>Prenom</th><td id="prenom"></td></tr>
+                    <tr><th>Date de naissance</th><td id="dateNaissance"></td></tr>
+                    <tr><th>Lieu de naissance</th><td id="lieuNaissance"></td></tr>
+                    <tr><th>Genre</th><td id="genre"></td></tr>
+                    <tr><th>Numero de telephone</th><td id="numTel"></td></tr>
+                    <tr><th>CIN</th><td id="cin"></td></tr>
+                    <tr><th>Adresse</th><td id="adresse"></td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const input = document.getElementById ( "idPatient" );
+        const bouton = document.getElementById ( "btnRechercher" );
+        const message = document.getElementById ( "message" );
+        const resultat = document.getElementById ( "resultat" );
+
+        function afficherPatient ( patient ) {
+            document.getElementById ( "id" ).textContent = patient.id;
+            document.getElementById ( "nom" ).textContent = patient.nom;
+            document.getElementById ( "prenom" ).textContent = patient.prenom;
+            document.getElementById ( "dateNaissance" ).textContent = patient.dateNaissance;
+            document.getElementById ( "lieuNaissance" ).textContent = patient.lieuNaissance;
+            document.getElementById ( "genre" ).textContent = patient.genre;
+            document.getElementById ( "numTel" ).textContent = patient.numTel ?? "Non renseigne";
+            document.getElementById ( "cin" ).textContent = patient.cin ?? "Non renseigne";
+            document.getElementById ( "adresse" ).textContent = patient.adresse;
+
+            resultat.hidden = false;
+        }
+
+        async function rechercherPatient () {
+            const id = input.value.trim ();
+
+            try {
+                message.textContent = "Recherche en cours...";
+                resultat.hidden = true;
+                bouton.disabled = true;
+
+                const url = "http://localhost:8080/santeapp/patient?id=" + id ;
+
+                const response = await fetch (
+                    url,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                const patient = await response.json ();
+
+                console.log("En attente ...");
+                
+
+                if ( !response.ok ) {
+                    throw new Error ( patient.message || "Erreur HTTP " + response.status );
+                }
+
+                if ( !patient || patient.id === undefined ) {
+                    throw new Error ( "Les donnees du patient sont invalides." );
+                }
+
+                afficherPatient ( patient );
+                message.textContent = "Patient recupere avec succes.";
+            }
+            catch ( error ) {
+                message.textContent = "Erreur : " + error.message;
+            }
+            finally {
+                bouton.disabled = false;
+            }
+        }
+
+        bouton.addEventListener ( "click" , rechercherPatient );
+
+    </script>
+</body>
+</html>
